@@ -1,9 +1,19 @@
-import os
+from pathlib import Path
 
-ENTRY = "Restart required: we could have done this overnight, but we waited for your 40 unsaved tabs and 4-minutes-to-presentation panic; 'Later' buys 10. We reopen 3 tabs wrong."
+POPUP = (
+    "Restart required to update: I ignored 8 idle hours overnight, then "
+    "picked your 47 unsaved tabs, 3 half-typed replies, and a presentation "
+    "in 9 minutes; 'Later' buys 15, then 6 tabs reopen blank."
+)
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY)
-print(ENTRY)
-print(len(ENTRY))
+
+def main() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(POPUP + "\n", encoding="utf-8")
+    print(POPUP)
+    print(len(POPUP))
+
+
+if __name__ == "__main__":
+    main()
